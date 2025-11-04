@@ -16,7 +16,7 @@ pub fn main() -> iced::Result {
 
     iced::application(GameOfLife::default, GameOfLife::update, GameOfLife::view)
         .subscription(GameOfLife::subscription)
-        .theme(|_| Theme::Dark)
+        .theme(Theme::Dark)
         .centered()
         .run()
 }
@@ -882,16 +882,15 @@ mod grid {
         }
     }
 
+    #[derive(Default)]
     pub enum Interaction {
+        #[default]
         None,
         Drawing,
         Erasing,
-        Panning { translation: Vector, start: Point },
-    }
-
-    impl Default for Interaction {
-        fn default() -> Self {
-            Self::None
-        }
+        Panning {
+            translation: Vector,
+            start: Point,
+        },
     }
 }
